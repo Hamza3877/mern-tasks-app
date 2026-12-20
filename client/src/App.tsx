@@ -1,4 +1,29 @@
+import { useState } from "react";
 import AuthForm from "./components/AuthForm";
+import TasksPage from "./components/TasksPage";
+
+export default function App() {
+  // true if a token is saved in the browser (!! turns the text into true or false)
+  const [loggedIn, setLoggedIn] = useState(!!localStorage.getItem("token"));
+
+  function logout() {
+    localStorage.removeItem("token"); // throw away the ticket
+    setLoggedIn(false);               // show the login screen again
+  }
+
+  // not logged in: show the login screen
+  if (!loggedIn) {
+    return <AuthForm onLogin={() => setLoggedIn(true)} />;
+  }
+
+  // logged in: show the tasks
+  return <TasksPage onLogout={logout} />;
+}
+
+
+
+
+/* import AuthForm from "./components/AuthForm";
 import TasksPage from "./components/TasksPage";
 import { loggedIn, loggedOut } from "./store/authSlice";
 import { useAppDispatch, useAppSelector } from "./store/hooks";
@@ -13,7 +38,7 @@ export default function App() {
   return <TasksPage email={email} onLogout={() => dispatch(loggedOut())} />;
 }
 
-
+ */
 
 
 

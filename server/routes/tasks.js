@@ -6,10 +6,10 @@ const router = Router();
 router.use(auth);
 
 // Stops special characters in the search box from breaking the regex
-const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // GET /api/tasks?search=milk&status=pending&page=2&limit=5
-router.get("/", async (req, res, next) => {
+/* router.get("/", async (req, res, next) => {
   try {
     const page = Math.max(parseInt(req.query.page) || 1, 1);
     const limit = Math.min(Math.max(parseInt(req.query.limit) || 5, 1), 50);
@@ -30,6 +30,16 @@ router.get("/", async (req, res, next) => {
     ]);
 
     res.json({ tasks, total, page, pages: Math.max(Math.ceil(total / limit), 1) });
+  } catch (err) {
+    next(err);
+  }
+}); */
+
+
+router.get("/", async (req, res, next) => {
+  try {
+    const tasks = await Task.find({ user: req.userId }).sort({ createdAt: -1 });
+    res.json(tasks);
   } catch (err) {
     next(err);
   }

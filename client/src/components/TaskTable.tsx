@@ -1,4 +1,59 @@
-import { useState } from "react";
+import type { Task } from "../types";
+
+// The things this component receives from its parent (TasksPage)
+type Props = {
+  tasks: Task[];                    // the list of tasks to show
+  onToggle: (task: Task) => void;   // a function: tick or untick a task
+  onEdit: (task: Task) => void;     // a function: edit a task
+  onDelete: (id: string) => void;   // a function: delete a task
+};
+
+export default function TaskTable({ tasks, onToggle, onEdit, onDelete }: Props) {
+  // no tasks? show a message and stop here
+  if (tasks.length === 0) {
+    return <p>No tasks found.</p>;
+  }
+
+  return (
+    <table className="w-full text-left">
+      <thead>
+        <tr>
+          <th>Done</th>
+          <th>Title</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {/* make one row for each task */}
+        {tasks.map((task) => (
+          <tr key={task._id} className="border-t">
+            <td className="py-2">
+              <input
+                type="checkbox"
+                checked={task.done}
+                onChange={() => onToggle(task)}
+              />
+            </td>
+            <td className={task.done ? "text-gray-400 line-through" : ""}>
+              {task.title}
+            </td>
+            <td>
+              <button onClick={() => onEdit(task)} className="mr-3 text-blue-600">
+                Edit
+              </button>
+              <button onClick={() => onDelete(task._id)} className="text-red-600">
+                Delete
+              </button>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+
+/* import { useState } from "react";
 import type { Task } from "../types";
 
 type Props = {
@@ -113,4 +168,4 @@ export default function TaskTable({ tasks, onToggle, onSave, onDelete }: Props) 
       </tbody>
     </table>
   );
-}
+} */
